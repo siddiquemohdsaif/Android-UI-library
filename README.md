@@ -71,7 +71,7 @@ dependencies {
 The fat AAR embeds:
 
 - Lottie `6.0.0`;
-- Android GIF Drawable `1.2.28`;
+- Android GIF Drawable `1.2.32` (16 KB page size compatible native binaries);
 - ReLinker.
 
 Do not declare Lottie or Android GIF Drawable again when consuming the fat AAR.
@@ -306,7 +306,7 @@ native-views/build/outputs/aar/native-views-release.aar
 Build the fat AAR:
 
 ```powershell
-.\gradlew.bat :native-views-fat:assembleRelease
+.\gradlew.bat :native-views-fat:clean :native-views-fat:assembleRelease
 ```
 
 Output:
@@ -314,6 +314,10 @@ Output:
 ```text
 native-views-fat/build/outputs/aar/native-views-release.aar
 ```
+
+The clean step refreshes embedded JNI libraries when their dependency version changes.
+The consuming app must use this rebuilt AAR; an older copied AAR still contains the
+4 KB aligned GIF library.
 
 ## Validate as an external AAR consumer
 
