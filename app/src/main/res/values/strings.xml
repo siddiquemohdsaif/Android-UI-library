@@ -1,4 +1,13 @@
 <resources>
     <string name="app_name">AndroidUIComponents</string>
     <string name="native_views_ready">Native Views SDK is ready</string>
+    <string name="signup_name_hint">Your name</string>
+    <string name="login_email_hint">you@example.com</string>
+    <string name="login_password_hint">Enter your password</string>
+    <string name="signup_required">Enter your name, email, and password.</string>
+    <string name="signup_invalid_email">Enter a valid email address.</string>
+    <string name="signup_short_password">Use at least 8 characters for your password.</string>
+    <string name="signup_email_code_hint">Six digit code</string>
+    <string name="signup_email_code_resend">Resend code</string>
+    <string name="signup_email_code_resend_wait">Resend code (%1$ds)</string>
 </resources>

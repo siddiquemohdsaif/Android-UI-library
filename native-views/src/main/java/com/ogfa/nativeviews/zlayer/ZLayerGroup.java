@@ -234,6 +234,19 @@ public final class ZLayerGroup implements ComponentHost, TextFieldHost,
                 + " onHandle=" + onHandle + " inside=" + inside);
         if (inside) return false;
 
+        // Let the new field handle this same gesture. Clearing focus here hides
+        // the IME and consumes the tap before the other field can receive it.
+        for (ZLayer layer : layers) {
+            if (!layer.isVisible() || !layer.isEnabled()) continue;
+            for (Component component : layer.getComponents()) {
+                if (!(component instanceof TextField) || component == focusedField
+                        || !component.isVisible() || !component.isEnabled()) continue;
+                RectF bounds = component.getBounds();
+                bounds.offset(layer.getTranslationX(), layer.getTranslationY());
+                if (bounds.contains(event.getX(), event.getY())) return false;
+            }
+        }
+
         Log.d(TEXT_INPUT_TAG, "event=outside_touch_clear_focus field=" + focusedField.getId());
         textInput.clearFocus();
         return true;
